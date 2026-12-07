@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Internet Speed Test — Fast, Free, No Ads | SpeedFlex</title>
-<meta name="description" content="Free internet speed test with no ads before your result. Measure download, upload, ping, jitter and bufferbloat, then challenge a friend to beat it.">
+<title>Internet Speed Test — Fast, Free, No Signup | SpeedFlex</title>
+<meta name="description" content="Free internet speed test, no signup or app. Measure download, upload, ping, jitter and bufferbloat in seconds, then challenge a friend to beat it.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.speedflex.app/">
-<meta name="theme-color" content="#f6f4fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100d1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a0d1a">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SpeedFlex">
-<meta property="og:title" content="Internet Speed Test — Fast, Free, No Ads | SpeedFlex">
-<meta property="og:description" content="Test your download, upload, ping and bufferbloat in about 20 seconds. Then flex your result and challenge a friend.">
+<meta property="og:title" content="Internet Speed Test — Fast, Free, No Signup | SpeedFlex">
+<meta property="og:description" content="Test your download, upload, ping and bufferbloat in about 15 seconds. Then flex your result and challenge a friend.">
 <meta property="og:url" content="https://www.speedflex.app/">
 <meta property="og:image" content="https://www.speedflex.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SpeedFlex speed gauge showing a fast internet result">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Internet Speed Test — Fast, Free, No Ads | SpeedFlex">
-<meta name="twitter:description" content="Test your download, upload, ping and bufferbloat in about 20 seconds. Then challenge a friend to beat it.">
+<meta name="twitter:title" content="Internet Speed Test — Fast, Free, No Signup | SpeedFlex">
+<meta name="twitter:description" content="Test your download, upload, ping and bufferbloat in about 15 seconds. Then challenge a friend to beat it.">
 <meta name="twitter:image" content="https://www.speedflex.app/assets/og-image.png">
+<!-- Ads: set content to your AdSense client ID (ca-pub-…) and paste <ins class="adsbygoogle"> units into the .ad-slot divs.
+     app.js loads the AdSense script only after the first speed test finishes, so ads never compete with the measurement. -->
+<meta name="sf-adsense-client" content="">
 <link rel="stylesheet" href="styles.css">
 <script>if(/^#c=/.test(location.hash))document.documentElement.className+=" has-c";</script>
 <script type="application/ld+json">
@@ -32,7 +34,7 @@
   "@type": "WebApplication",
   "name": "SpeedFlex",
   "url": "https://www.speedflex.app/",
-  "description": "Free internet speed test that measures download, upload, ping, jitter and bufferbloat in your browser. No ads before the result, no account.",
+  "description": "Free internet speed test that measures download, upload, ping, jitter and bufferbloat in your browser. No account, no app.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires a modern web browser with JavaScript enabled",
@@ -53,7 +55,7 @@
       "name": "Is this internet speed test free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. SpeedFlex is free, needs no account or app, and shows no ads before or during your result."
+        "text": "Yes. SpeedFlex is free and needs no account or app. The site may be supported by ads, which are kept out of the speed test itself and never placed between the Start button and your result."
       }
     },
     {
@@ -115,7 +117,7 @@
 <main id="main">
   <section class="tool" aria-labelledby="title">
     <h1 id="title">Internet speed test</h1>
-    <p class="lede">Download, upload, ping and bufferbloat. No ads before your result, no account.</p>
+    <p class="lede">Download, upload, ping and bufferbloat in about 15 seconds. No account, no app.</p>
 
     <div id="challenge-banner" class="banner" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>
@@ -149,11 +151,14 @@
       <li data-step="upload"><span class="s-name">Upload</span><span class="s-val" id="sv-upload">—</span><span class="s-bar"><i id="sb-upload"></i></span></li>
     </ol>
 
+    <p class="hero-persona" id="hero-persona" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span id="hero-persona-name"></span></p>
+
     <div class="controls">
-      <button type="button" class="btn btn-primary" id="btn-again">Start test</button>
+      <button type="button" class="btn btn-volt" id="btn-again">Start test</button>
       <button type="button" class="btn btn-ghost" id="btn-stop" hidden>Stop test</button>
+      <button type="button" class="btn btn-ghost" id="btn-share-top" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share result</button>
     </div>
-    <p class="data-note" id="data-note">Uses roughly 10&nbsp;MB to 2&nbsp;GB of data, depending on your speed.</p>
+    <p class="data-note" id="data-note">A typical test uses 50–150&nbsp;MB on home broadband (more on gigabit).</p>
     <p class="err" id="err" role="alert" hidden></p>
     <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
   </section>
@@ -229,7 +234,7 @@
         </div>
         <p class="hint" id="share-status" aria-live="polite">Run a test to unlock your share card.</p>
       </div>
-      <div class="share-preview"><img id="card-preview" alt="" width="1080" height="1350"></div>
+      <div class="share-preview" id="share-preview"><img id="card-preview" alt="" width="1080" height="1350"></div>
     </div>
   </section>
 
@@ -238,7 +243,7 @@
     <ol class="h-list" id="h-list"><li class="h-empty">No previous tests on this device yet.</li></ol>
   </section>
 
-  <div class="ad-slot" data-slot="below-result" aria-hidden="true"></div>
+  <div class="ad-slot" data-slot="below-result"></div>
 
   <section class="content" aria-label="About internet speed tests">
 <section class="explainer" aria-labelledby="good-speed">
@@ -266,7 +271,7 @@
   <h2 id="ping-latency">What is ping (latency) and jitter?</h2>
   <p>Ping, or latency, is the round-trip time for a tiny message to reach a server and come back, measured in milliseconds. Lower is better: under 20 ms feels instant, under 50 ms is fine for most games, and over 100 ms starts to feel sluggish in calls and fast-paced games. Jitter is how much that delay varies from one moment to the next. High jitter causes choppy audio and in-game lag even when average ping looks good. SpeedFlex reports the median of about 20 idle pings, and jitter as the average change between consecutive pings.</p>
 
-  <div class="ad-slot" data-slot="mid-explainer" aria-hidden="true"></div>
+  <div class="ad-slot" data-slot="mid-explainer"></div>
 
   <h2 id="bufferbloat">What is bufferbloat (loaded latency)?</h2>
   <p>Bufferbloat is the lag that appears when your connection is busy. When a big download or upload starts, routers can queue too much data and every other packet waits in line, so a call stutters the moment someone else starts a download. SpeedFlex keeps pinging during the download and upload phases and grades the increase:</p>
@@ -313,7 +318,7 @@
   <h2 id="faq-title">Speed test FAQ</h2>
   <details>
     <summary>Is this internet speed test free?</summary>
-    <p>Yes. SpeedFlex is free, needs no account or app, and shows no ads before or during your result.</p>
+    <p>Yes. SpeedFlex is free and needs no account or app. The site may be supported by ads, which are kept out of the speed test itself and never placed between the Start button and your result.</p>
   </details>
   <details>
     <summary>How much speed do I need for 4K streaming?</summary>
@@ -337,7 +342,7 @@
   </details>
 </section>
 
-<div class="ad-slot" data-slot="above-footer" aria-hidden="true"></div>
+<div class="ad-slot" data-slot="above-footer"></div>
   </section>
 </main>
 
@@ -346,6 +351,7 @@
     <a href="/about/">About</a>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>
+    <a href="/contact/">Contact</a>
   </nav>
   <nav aria-label="Sibling tools" class="sibs">
     <span>More free tools:</span>

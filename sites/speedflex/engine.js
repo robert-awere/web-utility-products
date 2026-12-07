@@ -62,9 +62,12 @@
   var BLOB = null; // Reused upload payload. Pseudo-random (xorshift) so nothing on the path can compress it.
   function upBlob() {
     if (!BLOB) {
-      var a = new Uint32Array(MAX_UP / 4), x = 0x9e3779b9;
+      // One 64 KB pseudo-random block referenced MAX_UP/64K times: same incompressible payload over TLS,
+      // ~1/128th of the CPU work of filling 8 MB, so building it never shows up as main-thread blocking.
+      var a = new Uint32Array(16384), x = 0x9e3779b9, parts = [];
       for (var i = 0; i < a.length; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; a[i] = x; }
-      BLOB = new Blob([a]);
+      for (var k = 0; k < MAX_UP / 65536; k++) parts.push(a);
+      BLOB = new Blob(parts);
     }
     return BLOB;
   }

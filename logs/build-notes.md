@@ -98,3 +98,11 @@ Two pre-existing bugs found while building it. First, the FAQPage JSON-LD on bot
 - Web Share with files only tested via download fallback.
 - Minor: engine `clearResourceTimings()` on abort cleanup can degrade one ping sample of an immediately restarted run.
 - No Vercel project created; Root Directory must be `sites/speedflex`.
+
+## 2026-12-07 — speedflex (pre-mortem fixes + UI refresh)
+
+**Pre-mortem fixes:** ad slots no longer render as empty striped boxes (collapsed until an AdSense `<ins>` is pasted in, then reserve 280px); AdSense script is gated by `<meta name="sf-adsense-client">` and only loads after the first test finishes, so ads never skew the measurement; "No Ads" removed from title/FAQ/About so copy stays true once ads go live; privacy policy now carries Google's required third-party cookie/opt-out disclosures; new Contact page (public GitHub issue route), sitemap entry and `ads.txt` stub. Autostart now skips crawlers (incl. Mediapartners-Google), Save-Data, cellular and 2G connections. Share card canvas is drawn only when its preview nears the viewport (or on share); upload payload is built from one 64 KB block. Hero now shows the persona and a Share button above the fold after a result.
+
+**UI refresh:** applied ui-ux-pro-max guidance (flat/Swiss minimal, semantic tokens, 44px+ targets, 150–200ms transitions, no decorative shadows). Always-dark "console" band for header + test; system light/dark for content; volt-lime primary CTA.
+
+**Validation:** zero console/page errors on 5 pages; no overflow at 360/390/1280; one H1 each; titles <60, descriptions <155; FAQ JSON-LD matches visible text; CLS 0.004; ads gate verified (no ad request during test, request + 280px slot after); dead endpoint shows error; with 4× CPU throttle total blocking across the whole run 205 ms (was ~880 ms). Lighthouse not re-run this session (tool download blocked).

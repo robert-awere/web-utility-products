@@ -168,6 +168,7 @@
 
   function setRunningUI(on) {
     var again = $('btn-again'), stop = $('btn-stop');
+    if (on) { $('btn-share-top').hidden = true; $('hero-persona').hidden = true; }
     var hadFocus = document.activeElement === stop || document.activeElement === again;
     stop.hidden = !on;
     again.hidden = on;
@@ -297,6 +298,12 @@
     saveHistory(r);
     renderHistory();
     enableShare();
+    if (d != null) {
+      $('hero-persona-name').textContent = 'You are a ' + TIERS[tierIndex(d)].name;
+      $('hero-persona').hidden = false;
+      $('btn-share-top').hidden = false;
+    }
+    loadAds();
 
     var say = 'Test complete. Download ' + (d == null ? 'failed' : fmtMbps(d) + ' megabits per second') +
       ', upload ' + (u == null ? 'failed' : fmtMbps(u) + ' megabits per second') +
@@ -623,6 +630,7 @@
         previewUrl = URL.createObjectURL(b);
         img.src = previewUrl;
         img.alt = alt;
+        $('share-preview').classList.add('has-img');
         if (old) URL.revokeObjectURL(old);
       }, 'image/png');
     } catch (e) { /* ignore */ }
@@ -711,7 +719,25 @@
     $('btn-share').disabled = !has;
     $('btn-link').disabled = !has;
     status(has ? 'Your share card is ready.' : 'The download test failed, so there is nothing to share yet.');
-    setTimeout(refreshPreview, 0); // separate task: keeps the result paint off the canvas work
+    previewDirty = true;
+    schedulePreview();
+  }
+  // The share card is a 1080x1350 canvas + PNG encode: only draw it when its preview is near the
+  // viewport (or when the user shares), so finishing a test never blocks the main thread.
+  var previewDirty = false, previewVisible = false;
+  function schedulePreview() {
+    if (!previewDirty || !lastResult || !previewVisible) return;
+    previewDirty = false;
+    var run = function () { refreshPreview(); };
+    if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 1500 }); else setTimeout(run, 50);
+  }
+  function watchPreview() {
+    var el = $('share-preview');
+    if (!('IntersectionObserver' in window)) { previewVisible = true; return; }
+    new IntersectionObserver(function (entries) {
+      previewVisible = entries.some(function (e) { return e.isIntersecting; });
+      schedulePreview();
+    }, { rootMargin: '200px 0px' }).observe(el);
   }
 
   /* ---------- History ---------- */
@@ -754,6 +780,38 @@
     });
   }
 
+  /* ---------- Ads (inactive until the owner sets the client ID) ---------- */
+  // Loads AdSense only after a test has finished (or when no test is auto-run), so ad scripts and
+  // creatives never share bandwidth with the measurement or delay the first result.
+  var adsLoaded = false;
+  function loadAds() {
+    if (adsLoaded) return;
+    var meta = document.querySelector('meta[name="sf-adsense-client"]');
+    var client = meta && meta.getAttribute('content');
+    var units = document.querySelectorAll('.ad-slot ins.adsbygoogle');
+    if (!client || !/^ca-pub-\d{10,20}$/.test(client) || !units.length) return;
+    adsLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+    document.head.appendChild(s);
+    for (var i = 0; i < units.length; i++) {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ignore */ }
+    }
+  }
+
+  // Autostart like a dedicated speed test app, except where it would cost the visitor: metered or
+  // data-saver connections, and crawlers (including the AdSense crawler) that should see a calm page.
+  function shouldAutostart() {
+    try {
+      if (/bot|crawl|spider|slurp|mediapartners|adsbot|lighthouse-ci/i.test(navigator.userAgent || '')) return false;
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c && (c.saveData || c.type === 'cellular' || /(^|-)2g$/.test(c.effectiveType || ''))) return false;
+    } catch (e) { /* ignore */ }
+    return true;
+  }
+
   /* ---------- Wiring ---------- */
   function init() {
     buildGauge();
@@ -786,7 +844,7 @@
       nameT = setTimeout(function () {
         var n = sanitizeName($('name-in').value);
         if (n) store(NAME_KEY, n); else drop(NAME_KEY);
-        if (lastResult) { refreshPreview(); renderPlan(); }
+        if (lastResult) { previewDirty = true; schedulePreview(); renderPlan(); }
       }, 250);
     });
     $('btn-clear').addEventListener('click', function () {
@@ -800,7 +858,15 @@
       if (e.key === 'Escape' && running) stopTest();
     });
 
-    setTimeout(startTest, 700);
+    watchPreview();
+    $('btn-share-top').addEventListener('click', shareResult);
+    if (shouldAutostart() || challenge) {
+      setTimeout(startTest, 600);
+    } else {
+      $('phase-label').textContent = 'Ready';
+      $('data-note').textContent = 'Ready when you are. Select Start test (a typical test uses 20–150 MB, so it waits on mobile and data-saver connections).';
+      if (window.requestIdleCallback) requestIdleCallback(loadAds, { timeout: 4000 }); else setTimeout(loadAds, 3000);
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
