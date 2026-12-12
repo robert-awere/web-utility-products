@@ -1,0 +1,5 @@
+dist/
+.env*
+.vercel/
+.openai/
+node_modules/

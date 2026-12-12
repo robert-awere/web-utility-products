@@ -1,0 +1,34 @@
+✔ preview contains source page (4.221636ms)
+✔ ping bypasses caches (0.528107ms)
+✔ probe header required (0.32444ms)
+✔ unknown route (0.231539ms)
+✔ download n=0 (2.762804ms)
+✔ download n=1 (0.458853ms)
+✔ download n=4 (0.774731ms)
+✔ download n=128 (59.209581ms)
+✔ download n=129 (65.521995ms)
+✔ 8 MiB upload (56.546773ms)
+✔ oversized upload (14.625334ms)
+✔ planner 0,0,0 (1.62216ms)
+✔ planner 1,0,0 (0.582941ms)
+✔ planner 0,1,0 (0.597763ms)
+✔ planner 0,0,1 (0.962503ms)
+✔ planner 1,2,1 (0.591934ms)
+✔ cancel saves no result (1.461798ms)
+✔ HTTP error (0.77435ms)
+✔ invalid ping (0.858677ms)
+✔ short download (2.197639ms)
+✔ lost route (0.69505ms)
+✔ warmup excluded, median, jitter, history cap and payload budgets (109.0532ms)
+✔ cancel after first block (2.434087ms)
+✔ failed upload (16.567356ms)
+✔ wrong upload count (16.204708ms)
+✔ storage denied (29.276543ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.892279

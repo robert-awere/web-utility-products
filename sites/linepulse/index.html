@@ -1,0 +1,84 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LinePulse • Internet speed test & household bandwidth calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d18;color:#f3f6ff;font:16px Arial,sans-serif;--mint:#50f3d0;--line:#233043;--gray:#a1aec4}header,nav,button,.row,.brand,.metric label{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{max-width:1190px;padding:23px 5%;margin:auto}.brand{font-size:23px;letter-spacing:-1px;font-weight:bold}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.brand svg{width:37px;height:37px;color:var(--mint)}button,select,input{font:inherit;color:inherit;background:transparent;border:0}button,select{cursor:pointer}nav button,footer button{font-size:14px;color:#c2cde0;padding:10px}button:hover{color:var(--mint)}main{text-align:center}h1{font-size:clamp(31px,4vw,48px);letter-spacing:-.05em;margin:40px 0 12px}p,small,footer{color:var(--gray);line-height:1.55}p{margin:0 0 16px}.hero{position:relative;height:345px;display:grid;place-items:center;isolation:isolate}canvas{position:absolute;width:100%;height:100%;z-index:-2}.dial{width:280px;height:280px;display:grid;place-items:center;border-radius:50%;background:repeating-conic-gradient(#66fce9aa 0 .55deg,transparent .55deg 3deg);position:relative;box-shadow:0 0 90px #03ebcf15}.dial:before{content:"";position:absolute;inset:10px;border-radius:100%;background:#081420;box-shadow:0 0 0 4px #081420}.dial button{position:relative;width:238px;height:238px;border:3px solid var(--mint);border-radius:100%;background:radial-gradient(ellipse at top,#124144,#091522 75%);box-shadow:0 0 24px #37ffda59,inset 0 0 28px #25ffcc25;justify-content:center;flex-direction:column;color:var(--mint);transition:.2s}.dial button:hover{transform:scale(1.035)}#big{font-size:44px;font-weight:700;letter-spacing:-2px}#sub{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:white}.running{animation:glow 1s infinite alternate}@keyframes glow{to{box-shadow:0 0 40px #4fffd966}}
+#status{font-size:14px;color:var(--gray);min-height:24px;margin:0 12px 26px}#status:before{content:'';display:inline-block;background:var(--mint);width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:2px}
+section,footer{margin:0 auto;width:min(92%,940px)}section,dialog{border:1px solid var(--line);background:#101827;border-radius:20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 0}.metric+div{border-left:1px solid var(--line)}.metric label{justify-content:center;color:#bac7da;font-size:15px;margin-bottom:12px}.metric svg{color:var(--c)}strong{font-size:32px;letter-spacing:-1px}small{font-size:14px;margin-left:6px}.panel{margin-top:24px;text-align:left;padding:28px}h2{font-size:22px;letter-spacing:-.7px;margin:0 0 9px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.counter,input{background:#0a111f;padding:15px;border:1px solid var(--line);border-radius:12px}.counter .row{margin-top:12px}.counter button,.action{background:#1b293d;padding:8px 14px;border-radius:9px}.counter button{font-size:20px}input{width:130px}#estimate,#planResult{color:var(--mint);line-height:1.5}hr{border:0;border-top:1px solid var(--line);margin:24px 0}footer{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:13px}dialog{color:white;width:min(92%,560px);padding:25px;line-height:1.6}dialog::backdrop{background:#020610ce}dialog button{float:right}#records{clear:both}#records div{padding:14px 0;border-top:1px solid var(--line)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}[hidden]{display:none!important}
+@media(max-width:650px){header{padding:15px 4%}.brand{font-size:20px;gap:4px}nav{gap:0}nav button{font-size:12px;padding:7px;gap:4px}nav svg{display:none}h1{margin-top:26px}main>p{font-size:14px;padding:0 20px}.hero{height:280px}.dial{transform:scale(.82)}.metrics{grid-template-columns:1fr 1fr;gap:24px 0;padding:20px 0}.metric:nth-child(3){border:0}.metric label{margin-bottom:6px}strong{font-size:26px}.panel{padding:20px}.grid{grid-template-columns:1fr}.counter{display:flex;justify-content:space-between;align-items:center}.counter .row{margin:0;gap:16px}footer{flex-wrap:wrap}input{width:105px}}
+</style>
+<header><div class=brand><svg viewBox="0 0 36 36" style="stroke-width:3.5"><path d="M2 19h6l5-13 7 24 5-17 3 6h6"/></svg>LinePulse</div><nav><button onclick="historyView()"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>History</button><button onclick="by('info').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg>How it works</button></nav></header>
+<main><h1>Internet speed test</h1><p>Check your speed and see what your connection can handle.</p>
+<div class=hero><canvas></canvas><div class=dial><button id=start><span id=big>Start</span><span id=sub>Speed test</span></button></div></div>
+<div id=status role=status>Ready to test · Uses up to 48 MiB</div>
+<section class=metrics></section>
+<section class=panel id=report hidden><h2>Your connection</h2><p id=advice></p><div class=actions><button class=action onclick="downloadFile()">Export results</button><button class=action onclick="historyView()">Compare tests</button></div></section>
+<section class=panel><h2>Household bandwidth calculator</h2><p>Choose what’s happening at the same time in your home.</p><div class=grid></div><div id=estimate aria-live=polite></div><hr><div class=row><label for=plan>Advertised download speed (Mbps)</label><input id=plan type=number min=1 placeholder="e.g. 200"></div><p id=planResult></p></section>
+</main><footer>LinePulse by RobClawX<button onclick="by('info').showModal()">Method & privacy</button></footer>
+<dialog id=info><button onclick="this.parentNode.close()">Close ×</button><h2>How it works</h2><p>Pause other downloads and keep this tab open. We warm up the route to this site, time six small requests, then transfer up to 24 MiB each way. Ping is median HTTP round-trip time. Jitter is the mean change between successive timings.</p><p>Speed includes request overhead. Short transfers, Wi-Fi, browser limits and the route to this server can lower results, especially on fast lines. Compare three tests on the same device, then repeat near your router or over Ethernet.</p><h2>Planning estimates</h2><p>We budget 25/1 Mbps per 4K stream, 5/5 per video call and 5/2 per online game, plus 25% extra capacity. Actual apps vary. Gaming also depends on latency to the game server.</p><h2>Privacy</h2><p>Test traffic reaches our hosting provider, which can see your IP address. We send generated bytes. The last 30 successful tests stay in this browser when storage is available. Clear them in History. No ad or tracking scripts are active.</p></dialog>
+<dialog id=history><button onclick="this.parentNode.close()">Close ×</button><h2>Test history</h2><p>Last 30 tests on this browser</p><div id=records></div><div class=actions><button class=action id=export>Export CSV</button><button class=action id=clear>Clear history</button></div></dialog>
+<script>
+const by=id=>document.getElementById(id), names=['Download','Upload','Ping','Jitter'],units=['Mbps','Mbps','ms','ms']
+document.querySelector('.metrics').innerHTML=names.map((name,i)=>'<div class=metric style="--c:'+['#50f3d0','#a68aff','#61bbff','#ffc371'][i]+'"><label><svg viewBox="0 0 24 24"><path d="'+['M12 3v17m-7-7 7 7 7-7','M12 21V4m-7 7 7-7 7 7','M2 12h5l3-8 4 16 3-8h5','M3 10v4m5-9v14m5-11v8m5-13v18m4-11v4'][i]+'"/></svg>'+name+'</label><strong id=m'+i+'>—</strong><small>'+units[i]+'</small></div>').join('')
+function draw(){
+let c=document.querySelector('canvas'),w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;let g=c.getContext('2d');g.scale(2,2)
+let grad=g.createLinearGradient(0,0,w,0);['#148db8','#44ffdc','#4686ff','#986fff','#4777ff'].forEach((v,i)=>grad.addColorStop(i/4,v))
+g.strokeStyle=grad;g.lineWidth=.85
+for(let j=0;j<68;j++){let t=j/67;g.globalAlpha=.15+.47*Math.pow(1-t,4);g.beginPath()
+for(let x=0;x<=w;x+=2){let a=x/w;g.lineTo(x,h*(.5+(.19+.07*Math.cos(a*7))*Math.sin(12*a-1.1+3*t)+.1*Math.cos(21*a+2*t)+.24*(t-.5)))}g.stroke()}
+}draw();window.onresize=draw
+let counts=[1,2,1],result,rows=[],controller
+try{rows=JSON.parse(localStorage.linepulse||'[]')}catch{}
+function planner(){
+let [a,b,c]=counts,d=Math.ceil((25*a+5*b+5*c)*1.25),u=Math.ceil((a+5*b+2*c)*1.25)
+by('estimate').textContent='Estimated need · '+d+' Mbps down / '+u+' Mbps up. '+(result?(result[0]>=d&&result[1]>=u?'Your measured speeds cover this mix.':'Short by '+Math.max(0,Math.ceil(d-result[0]))+' Mbps down and '+Math.max(0,Math.ceil(u-result[1]))+' Mbps up.'):'Run a test to compare.')
+let n=+by('plan').value;by('planResult').textContent=n>0?(result?'Measured '+Math.round(result[0]/n*100)+'% of your advertised download speed.':n>=d?'This plan covers the estimated download need.':'This plan falls below the estimated download need.'):''
+}
+;['4K streams','Video calls','Online games'].forEach((name,i)=>{
+let el=document.createElement('div');el.className='counter';el.innerHTML=name+'<div class=row><button aria-label="Fewer '+name+'">−</button><b>'+counts[i]+'</b><button aria-label="More '+name+'">+</button></div>';document.querySelector('.grid').append(el)
+el.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{el.querySelector('b').textContent=counts[i]=Math.min(99,Math.max(0,counts[i]+2*j-1));planner()})
+});by('plan').oninput=planner;planner()
+function historyView(){
+by('records').innerHTML=rows.map(([date,...v])=>'<div>'+new Date(date).toLocaleString()+'<br>'+v.map((x,i)=>names[i]+' '+Number(x)+' '+units[i]).join(' · ')+'</div>').join('')||'No completed tests yet.'
+by('clear').disabled=by('export').disabled=!rows.length;by('history').showModal()
+}
+by('clear').onclick=()=>{if(confirm('Delete all saved tests?')){rows=[];try{localStorage.removeItem('linepulse')}catch{}historyView()}}
+function downloadFile(data=rows.length?rows:[[new Date().toISOString(),...result]]){
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['UTC,Download Mbps,Upload Mbps,Ping ms,Jitter ms\n'+data.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='linepulse.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+by('export').onclick=()=>downloadFile()
+const show=(i,n)=>Number(by('m'+i).textContent=n.toFixed(1))
+async function probe(path,body){
+let t=performance.now(),r=await fetch('/'+path,{method:body?'POST':'GET',body,headers:{'x-probe':'1'},cache:'no-store',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(18000)])})
+if(!r.ok)throw Error(path+' '+r.status)
+let data=await r.arrayBuffer(),ms=performance.now()-t
+if(body?new TextDecoder().decode(data)!==String(body.length):path==='ping'?new TextDecoder().decode(data)!=='ok':data.byteLength!==Number(path.split('=')[1])*65536)throw Error(path+' '+r.status)
+return ms
+}
+async function speed(i){
+let bytes=0,ms=0,n=4;by('status').textContent='Measuring '+names[i].toLowerCase()+' · Tap to cancel';by('big').textContent='…'
+while(bytes<384*65536&&ms<3500){
+let body
+if(i){body=new Uint8Array(n*65536);for(let k=0;k<n;k++)crypto.getRandomValues(body.subarray(k*65536,(k+1)*65536))}
+let elapsed=await probe(i?'up':'down?n='+n,body)
+bytes+=n*65536;ms+=elapsed;by('big').textContent=show(i,bytes*.008/ms)
+n=Math.min(384-bytes/65536,128,Math.max(1,Math.round(n*500/elapsed)))
+}
+return show(i,bytes*.008/ms)
+}
+by('start').onclick=async()=>{
+if(controller){controller.abort();return}
+controller=new AbortController();result=null;planner();by('report').hidden=true
+document.querySelectorAll('strong').forEach(e=>e.textContent='—')
+by('start').classList.add('running');by('big').textContent='Ping';by('sub').textContent='Cancel';by('status').textContent='Checking latency · Tap to cancel'
+try{
+await probe('ping');let p=[];for(let i=0;i<6;i++)p.push(await probe('ping'))
+let j=show(3,p.slice(1).reduce((s,x,i)=>s+Math.abs(x-p[i]),0)/5);p.sort((a,b)=>a-b);let l=show(2,(p[2]+p[3])/2)
+result=[await speed(0),await speed(1),l,j]
+rows.unshift([new Date().toISOString(),...result]);rows=rows.slice(0,30)
+by('status').textContent='Test complete · Up to 48 MiB per retest'
+try{localStorage.linepulse=JSON.stringify(rows)}catch{by('status').textContent='Complete · History available for this session only'}
+by('report').hidden=false;by('advice').textContent=j>25?'Response times varied. Pause background transfers and retest near the router.':l>100?'High latency on this route may delay calls and games. Compare over Ethernet.':result[1]<5?'Limited upload capacity may affect video calls. Pause cloud backups and retest.':'No obvious latency or upload warning in this sample. Check your household mix below.'
+planner()
+}catch(e){console.error(e);by('status').textContent=controller.signal.aborted?'Cancelled · No result saved':'Test interrupted · Check your connection and retry';document.querySelectorAll('strong').forEach(e=>e.textContent='—')}
+finally{controller=null;by('start').classList.remove('running');by('big').textContent=result?'Retest':'Start';by('sub').textContent='Speed test'}
+}
+</script></html>

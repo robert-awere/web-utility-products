@@ -1,0 +1,1178 @@
+[
+  {
+    "down": 5,
+    "up": 1,
+    "rtt": 150,
+    "stats": {
+      "download": {
+        "median": 3.7,
+        "min": 3.4,
+        "max": 3.7,
+        "medianAbsolutePercentError": 26
+      },
+      "upload": {
+        "median": 0.9,
+        "min": 0.9,
+        "max": 0.9,
+        "medianAbsolutePercentError": 10
+      },
+      "ping": {
+        "median": 150.2,
+        "min": 150,
+        "max": 150.6,
+        "medianAbsolutePercentError": 0.13
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 3.6,
+        "upload": 0.9,
+        "ping": 150.6,
+        "jitter": 2.4,
+        "downBytes": 1638400,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8398
+      },
+      {
+        "trial": 2,
+        "download": 3.4,
+        "upload": 0.9,
+        "ping": 150.2,
+        "jitter": 0.8,
+        "downBytes": 1638400,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 18,
+        "ms": 8479
+      },
+      {
+        "trial": 3,
+        "download": 3.7,
+        "upload": 0.9,
+        "ping": 150.2,
+        "jitter": 1.1,
+        "downBytes": 1835008,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8645
+      },
+      {
+        "trial": 4,
+        "download": 3.4,
+        "upload": 0.9,
+        "ping": 150,
+        "jitter": 1.6,
+        "downBytes": 1638400,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 18,
+        "ms": 8501
+      },
+      {
+        "trial": 5,
+        "download": 3.7,
+        "upload": 0.9,
+        "ping": 150.2,
+        "jitter": 0.6,
+        "downBytes": 1835008,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8648
+      },
+      {
+        "trial": 6,
+        "download": 3.6,
+        "upload": 0.9,
+        "ping": 150.1,
+        "jitter": 0.7,
+        "downBytes": 1769472,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8542
+      },
+      {
+        "trial": 7,
+        "download": 3.7,
+        "upload": 0.9,
+        "ping": 150.2,
+        "jitter": 0.7,
+        "downBytes": 1835008,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8642
+      },
+      {
+        "trial": 8,
+        "download": 3.7,
+        "upload": 0.9,
+        "ping": 150.2,
+        "jitter": 0.6,
+        "downBytes": 1835008,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8645
+      },
+      {
+        "trial": 9,
+        "download": 3.7,
+        "upload": 0.9,
+        "ping": 150,
+        "jitter": 0.6,
+        "downBytes": 1835008,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8643
+      },
+      {
+        "trial": 10,
+        "download": 3.7,
+        "upload": 0.9,
+        "ping": 150.3,
+        "jitter": 0.7,
+        "downBytes": 1835008,
+        "upBytes": 393216,
+        "maxUpload": 262144,
+        "requests": 17,
+        "ms": 8645
+      }
+    ]
+  },
+  {
+    "down": 10,
+    "up": 2,
+    "rtt": 100,
+    "stats": {
+      "download": {
+        "median": 7.7,
+        "min": 7.6,
+        "max": 7.8,
+        "medianAbsolutePercentError": 23
+      },
+      "upload": {
+        "median": 1.7,
+        "min": 1.6,
+        "max": 1.7,
+        "medianAbsolutePercentError": 15
+      },
+      "ping": {
+        "median": 100.05,
+        "min": 99.5,
+        "max": 100.9,
+        "medianAbsolutePercentError": 0.2
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 7.7,
+        "upload": 1.6,
+        "ping": 100.9,
+        "jitter": 4.7,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 21,
+        "ms": 8210
+      },
+      {
+        "trial": 2,
+        "download": 7.7,
+        "upload": 1.7,
+        "ping": 100,
+        "jitter": 0.3,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7909
+      },
+      {
+        "trial": 3,
+        "download": 7.6,
+        "upload": 1.7,
+        "ping": 100.1,
+        "jitter": 0.3,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7920
+      },
+      {
+        "trial": 4,
+        "download": 7.7,
+        "upload": 1.7,
+        "ping": 99.8,
+        "jitter": 0.6,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7884
+      },
+      {
+        "trial": 5,
+        "download": 7.8,
+        "upload": 1.7,
+        "ping": 99.5,
+        "jitter": 0.9,
+        "downBytes": 3670016,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 8093
+      },
+      {
+        "trial": 6,
+        "download": 7.6,
+        "upload": 1.7,
+        "ping": 100.1,
+        "jitter": 0.7,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7924
+      },
+      {
+        "trial": 7,
+        "download": 7.7,
+        "upload": 1.7,
+        "ping": 99.9,
+        "jitter": 0.3,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7906
+      },
+      {
+        "trial": 8,
+        "download": 7.7,
+        "upload": 1.7,
+        "ping": 99.8,
+        "jitter": 0.6,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7889
+      },
+      {
+        "trial": 9,
+        "download": 7.7,
+        "upload": 1.7,
+        "ping": 100.3,
+        "jitter": 0.6,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7889
+      },
+      {
+        "trial": 10,
+        "download": 7.7,
+        "upload": 1.7,
+        "ping": 100.3,
+        "jitter": 0.8,
+        "downBytes": 3407872,
+        "upBytes": 786432,
+        "maxUpload": 262144,
+        "requests": 20,
+        "ms": 7888
+      }
+    ]
+  },
+  {
+    "down": 25,
+    "up": 5,
+    "rtt": 60,
+    "stats": {
+      "download": {
+        "median": 21.5,
+        "min": 21.2,
+        "max": 21.5,
+        "medianAbsolutePercentError": 14
+      },
+      "upload": {
+        "median": 4.4,
+        "min": 4.3,
+        "max": 4.4,
+        "medianAbsolutePercentError": 12
+      },
+      "ping": {
+        "median": 60.05,
+        "min": 59.6,
+        "max": 68,
+        "medianAbsolutePercentError": 0.42
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 21.2,
+        "upload": 4.3,
+        "ping": 68,
+        "jitter": 8.4,
+        "downBytes": 10616832,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8445
+      },
+      {
+        "trial": 2,
+        "download": 21.5,
+        "upload": 4.3,
+        "ping": 60.6,
+        "jitter": 1,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8286
+      },
+      {
+        "trial": 3,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 60,
+        "jitter": 0.5,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8263
+      },
+      {
+        "trial": 4,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 60.3,
+        "jitter": 1.7,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8267
+      },
+      {
+        "trial": 5,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 59.8,
+        "jitter": 0.7,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8262
+      },
+      {
+        "trial": 6,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 60.2,
+        "jitter": 0.7,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8263
+      },
+      {
+        "trial": 7,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 60.1,
+        "jitter": 0.6,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8261
+      },
+      {
+        "trial": 8,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 59.7,
+        "jitter": 0.4,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8260
+      },
+      {
+        "trial": 9,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 59.6,
+        "jitter": 0.7,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8263
+      },
+      {
+        "trial": 10,
+        "download": 21.5,
+        "upload": 4.4,
+        "ping": 59.9,
+        "jitter": 0.6,
+        "downBytes": 10747904,
+        "upBytes": 2097152,
+        "maxUpload": 262144,
+        "requests": 24,
+        "ms": 8259
+      }
+    ]
+  },
+  {
+    "down": 50,
+    "up": 10,
+    "rtt": 40,
+    "stats": {
+      "download": {
+        "median": 45,
+        "min": 44.7,
+        "max": 45.1,
+        "medianAbsolutePercentError": 10
+      },
+      "upload": {
+        "median": 9.1,
+        "min": 8.6,
+        "max": 9.1,
+        "medianAbsolutePercentError": 9
+      },
+      "ping": {
+        "median": 40,
+        "min": 39.7,
+        "max": 48.1,
+        "medianAbsolutePercentError": 0.5
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 44.8,
+        "upload": 8.6,
+        "ping": 48.1,
+        "jitter": 18.6,
+        "downBytes": 21626880,
+        "upBytes": 4063232,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 8055
+      },
+      {
+        "trial": 2,
+        "download": 44.7,
+        "upload": 9.1,
+        "ping": 39.9,
+        "jitter": 0.5,
+        "downBytes": 21495808,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7923
+      },
+      {
+        "trial": 3,
+        "download": 45,
+        "upload": 9.1,
+        "ping": 40.1,
+        "jitter": 0.7,
+        "downBytes": 21757952,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7937
+      },
+      {
+        "trial": 4,
+        "download": 44.9,
+        "upload": 9.1,
+        "ping": 41.5,
+        "jitter": 1.9,
+        "downBytes": 21626880,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7933
+      },
+      {
+        "trial": 5,
+        "download": 45,
+        "upload": 9.1,
+        "ping": 39.7,
+        "jitter": 0.4,
+        "downBytes": 21757952,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7936
+      },
+      {
+        "trial": 6,
+        "download": 45.1,
+        "upload": 9.1,
+        "ping": 40.2,
+        "jitter": 0.4,
+        "downBytes": 21823488,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7940
+      },
+      {
+        "trial": 7,
+        "download": 45,
+        "upload": 9.1,
+        "ping": 40.2,
+        "jitter": 0.5,
+        "downBytes": 21692416,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7923
+      },
+      {
+        "trial": 8,
+        "download": 44.9,
+        "upload": 9.1,
+        "ping": 39.9,
+        "jitter": 0.2,
+        "downBytes": 21626880,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7923
+      },
+      {
+        "trial": 9,
+        "download": 45,
+        "upload": 9.1,
+        "ping": 39.8,
+        "jitter": 0.5,
+        "downBytes": 21757952,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7934
+      },
+      {
+        "trial": 10,
+        "download": 45,
+        "upload": 9.1,
+        "ping": 39.9,
+        "jitter": 0.5,
+        "downBytes": 21692416,
+        "upBytes": 4325376,
+        "maxUpload": 589824,
+        "requests": 24,
+        "ms": 7924
+      }
+    ]
+  },
+  {
+    "down": 100,
+    "up": 20,
+    "rtt": 30,
+    "stats": {
+      "download": {
+        "median": 90.35,
+        "min": 87.9,
+        "max": 90.8,
+        "medianAbsolutePercentError": 9.65
+      },
+      "upload": {
+        "median": 18.6,
+        "min": 18.5,
+        "max": 18.6,
+        "medianAbsolutePercentError": 7
+      },
+      "ping": {
+        "median": 29.95,
+        "min": 29.3,
+        "max": 35.2,
+        "medianAbsolutePercentError": 1
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 87.9,
+        "upload": 18.5,
+        "ping": 35.2,
+        "jitter": 34.3,
+        "downBytes": 25165824,
+        "upBytes": 8257536,
+        "maxUpload": 1179648,
+        "requests": 22,
+        "ms": 6207
+      },
+      {
+        "trial": 2,
+        "download": 90.7,
+        "upload": 18.6,
+        "ping": 31.2,
+        "jitter": 3.1,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6025
+      },
+      {
+        "trial": 3,
+        "download": 90.7,
+        "upload": 18.6,
+        "ping": 29.7,
+        "jitter": 0.3,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6013
+      },
+      {
+        "trial": 4,
+        "download": 90.8,
+        "upload": 18.5,
+        "ping": 30.3,
+        "jitter": 0.6,
+        "downBytes": 25165824,
+        "upBytes": 8257536,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6003
+      },
+      {
+        "trial": 5,
+        "download": 89,
+        "upload": 18.6,
+        "ping": 30,
+        "jitter": 0.2,
+        "downBytes": 25165824,
+        "upBytes": 8257536,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6034
+      },
+      {
+        "trial": 6,
+        "download": 90.3,
+        "upload": 18.6,
+        "ping": 29.3,
+        "jitter": 0.6,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6022
+      },
+      {
+        "trial": 7,
+        "download": 90.4,
+        "upload": 18.6,
+        "ping": 29.7,
+        "jitter": 1.5,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6021
+      },
+      {
+        "trial": 8,
+        "download": 90.2,
+        "upload": 18.6,
+        "ping": 30,
+        "jitter": 0.4,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6025
+      },
+      {
+        "trial": 9,
+        "download": 90.4,
+        "upload": 18.6,
+        "ping": 29.4,
+        "jitter": 0.6,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6017
+      },
+      {
+        "trial": 10,
+        "download": 90,
+        "upload": 18.6,
+        "ping": 29.9,
+        "jitter": 0.2,
+        "downBytes": 25165824,
+        "upBytes": 8323072,
+        "maxUpload": 1179648,
+        "requests": 21,
+        "ms": 6032
+      }
+    ]
+  },
+  {
+    "down": 250,
+    "up": 50,
+    "rtt": 20,
+    "stats": {
+      "download": {
+        "median": 215.65,
+        "min": 203.5,
+        "max": 217,
+        "medianAbsolutePercentError": 13.74
+      },
+      "upload": {
+        "median": 47.349999999999994,
+        "min": 46.5,
+        "max": 47.5,
+        "medianAbsolutePercentError": 5.3
+      },
+      "ping": {
+        "median": 19.7,
+        "min": 19.6,
+        "max": 24.8,
+        "medianAbsolutePercentError": 1.5
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 203.5,
+        "upload": 47,
+        "ping": 24.8,
+        "jitter": 29.6,
+        "downBytes": 25165824,
+        "upBytes": 22544384,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 5094
+      },
+      {
+        "trial": 2,
+        "download": 207.8,
+        "upload": 46.5,
+        "ping": 19.8,
+        "jitter": 2.3,
+        "downBytes": 25165824,
+        "upBytes": 22806528,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 5050
+      },
+      {
+        "trial": 3,
+        "download": 216.6,
+        "upload": 47.3,
+        "ping": 19.7,
+        "jitter": 0.3,
+        "downBytes": 25165824,
+        "upBytes": 23134208,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 4988
+      },
+      {
+        "trial": 4,
+        "download": 217,
+        "upload": 47.5,
+        "ping": 19.7,
+        "jitter": 0.3,
+        "downBytes": 25165824,
+        "upBytes": 23396352,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 5025
+      },
+      {
+        "trial": 5,
+        "download": 216.4,
+        "upload": 47.4,
+        "ping": 19.7,
+        "jitter": 0.5,
+        "downBytes": 25165824,
+        "upBytes": 23199744,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 4988
+      },
+      {
+        "trial": 6,
+        "download": 214.9,
+        "upload": 47.1,
+        "ping": 19.7,
+        "jitter": 2.3,
+        "downBytes": 25165824,
+        "upBytes": 22872064,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 4970
+      },
+      {
+        "trial": 7,
+        "download": 215.4,
+        "upload": 47.3,
+        "ping": 19.6,
+        "jitter": 0.3,
+        "downBytes": 25165824,
+        "upBytes": 23068672,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 4975
+      },
+      {
+        "trial": 8,
+        "download": 215.9,
+        "upload": 47.4,
+        "ping": 20.1,
+        "jitter": 1.3,
+        "downBytes": 25165824,
+        "upBytes": 23199744,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 4993
+      },
+      {
+        "trial": 9,
+        "download": 213,
+        "upload": 47.4,
+        "ping": 19.8,
+        "jitter": 0.2,
+        "downBytes": 25165824,
+        "upBytes": 23330816,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 5023
+      },
+      {
+        "trial": 10,
+        "download": 216.7,
+        "upload": 47.4,
+        "ping": 19.7,
+        "jitter": 0.1,
+        "downBytes": 25165824,
+        "upBytes": 23199744,
+        "maxUpload": 3014656,
+        "requests": 21,
+        "ms": 4992
+      }
+    ]
+  },
+  {
+    "down": 500,
+    "up": 100,
+    "rtt": 20,
+    "stats": {
+      "download": {
+        "median": 376.55,
+        "min": 264.9,
+        "max": 380.6,
+        "medianAbsolutePercentError": 24.69
+      },
+      "upload": {
+        "median": 92.95,
+        "min": 91,
+        "max": 93.5,
+        "medianAbsolutePercentError": 7.05
+      },
+      "ping": {
+        "median": 20,
+        "min": 19.7,
+        "max": 24.8,
+        "medianAbsolutePercentError": 1
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 340.9,
+        "upload": 93.4,
+        "ping": 24.8,
+        "jitter": 29.7,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5963776,
+        "requests": 18,
+        "ms": 3014
+      },
+      {
+        "trial": 2,
+        "download": 379.2,
+        "upload": 91,
+        "ping": 20,
+        "jitter": 0.4,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5898240,
+        "requests": 18,
+        "ms": 2891
+      },
+      {
+        "trial": 3,
+        "download": 264.9,
+        "upload": 92.6,
+        "ping": 20,
+        "jitter": 1.5,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5898240,
+        "requests": 18,
+        "ms": 3085
+      },
+      {
+        "trial": 4,
+        "download": 358,
+        "upload": 93.5,
+        "ping": 20.3,
+        "jitter": 0.6,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5963776,
+        "requests": 18,
+        "ms": 2868
+      },
+      {
+        "trial": 5,
+        "download": 380.6,
+        "upload": 93.2,
+        "ping": 19.9,
+        "jitter": 0.3,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5898240,
+        "requests": 18,
+        "ms": 2836
+      },
+      {
+        "trial": 6,
+        "download": 379.1,
+        "upload": 92.7,
+        "ping": 19.7,
+        "jitter": 0.1,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5963776,
+        "requests": 18,
+        "ms": 2848
+      },
+      {
+        "trial": 7,
+        "download": 377.5,
+        "upload": 92.9,
+        "ping": 20.2,
+        "jitter": 1,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5963776,
+        "requests": 18,
+        "ms": 2851
+      },
+      {
+        "trial": 8,
+        "download": 379.7,
+        "upload": 93,
+        "ping": 19.8,
+        "jitter": 0.4,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5963776,
+        "requests": 18,
+        "ms": 2841
+      },
+      {
+        "trial": 9,
+        "download": 375.6,
+        "upload": 93.4,
+        "ping": 20.3,
+        "jitter": 0.6,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5963776,
+        "requests": 18,
+        "ms": 2839
+      },
+      {
+        "trial": 10,
+        "download": 370.6,
+        "upload": 92.9,
+        "ping": 19.9,
+        "jitter": 6.4,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 5898240,
+        "requests": 18,
+        "ms": 2880
+      }
+    ]
+  },
+  {
+    "down": 1000,
+    "up": 500,
+    "rtt": 5,
+    "stats": {
+      "download": {
+        "median": 795.7,
+        "min": 495.3,
+        "max": 829.9,
+        "medianAbsolutePercentError": 20.43
+      },
+      "upload": {
+        "median": 443.1,
+        "min": 319.5,
+        "max": 462.1,
+        "medianAbsolutePercentError": 11.38
+      },
+      "ping": {
+        "median": 4.7,
+        "min": 4.6,
+        "max": 6,
+        "medianAbsolutePercentError": 6
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "download": 635.7,
+        "upload": 430.4,
+        "ping": 6,
+        "jitter": 0.7,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 16,
+        "ms": 864
+      },
+      {
+        "trial": 2,
+        "download": 822.3,
+        "upload": 405.3,
+        "ping": 4.8,
+        "jitter": 0.4,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 786
+      },
+      {
+        "trial": 3,
+        "download": 818,
+        "upload": 441.6,
+        "ping": 4.7,
+        "jitter": 0.7,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 748
+      },
+      {
+        "trial": 4,
+        "download": 793.4,
+        "upload": 462.1,
+        "ping": 4.7,
+        "jitter": 0.1,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 729
+      },
+      {
+        "trial": 5,
+        "download": 795.5,
+        "upload": 456.5,
+        "ping": 4.7,
+        "jitter": 0.2,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 734
+      },
+      {
+        "trial": 6,
+        "download": 829.1,
+        "upload": 426.2,
+        "ping": 4.7,
+        "jitter": 0.3,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 754
+      },
+      {
+        "trial": 7,
+        "download": 829.9,
+        "upload": 448.8,
+        "ping": 4.7,
+        "jitter": 0.1,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 730
+      },
+      {
+        "trial": 8,
+        "download": 607.6,
+        "upload": 444.6,
+        "ping": 4.6,
+        "jitter": 0.1,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 826
+      },
+      {
+        "trial": 9,
+        "download": 795.9,
+        "upload": 319.5,
+        "ping": 5.1,
+        "jitter": 0.9,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 927
+      },
+      {
+        "trial": 10,
+        "download": 495.3,
+        "upload": 449.8,
+        "ping": 4.6,
+        "jitter": 0.8,
+        "downBytes": 25165824,
+        "upBytes": 25165824,
+        "maxUpload": 8388608,
+        "requests": 15,
+        "ms": 894
+      }
+    ]
+  }
+]
